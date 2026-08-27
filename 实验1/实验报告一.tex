@@ -1,0 +1,173 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{ctex}
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{indentfirst}
+\setlength{\parindent}{0pt}
+
+\usepackage{geometry}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\begin{document}
+\title{实验报告一}
+\author{王松如—23090031041}
+\maketitle
+\section{实验步骤及结果}
+\subsection{q01含空格文件名的批量整理}
+\includegraphics[width=0.8\textwidth]{1-1.png}\\
+根据要求，通过mkdir创建目录，通过echo来创建文件和创建隐藏文件，-e 启用转义字符解释换行符，通过touch创建空文件，日志创建同上。\\
+\includegraphics[width=0.8\textwidth]{1-2.png}\\
+使用pwd来查看绝对路径，使用ls -la来查看所有项目。\\
+\includegraphics[width=0.8\textwidth]{1-3.png}\\
+通过rsync进行递归归档，并显示详细信息,把input下所有.txt文件复制到 work/<学号>/，保留相对目录结构并正确处理名称中的空格。\\
+\includegraphics[width=0.8\textwidth]{1-4.png}\\
+\includegraphics[width=0.8\textwidth]{1-5.png}\\
+将复制后的目录权限设为 750、普通文件权限设为 640；生成 inventory.txt，列出相对路径和字节数。\\
+\subsection{q02随机访问日志统计}
+前三问实现代码如下：\\
+\includegraphics[width=0.8\textwidth]{2-2.png}\\
+首先判断是否传了一个参数，如果不是则返回1，如果是则检查文件是否存在，如果不存在则返回1。后面则是通过awk实现其他功能，其中第三列为路径，第四列为判断，第五列为延迟。最后进行输出。随后通过sort进行排序。\\
+\includegraphics[width=0.8\textwidth]{2-3.png}\\
+对access.csv和一个不存在的进行测试，结果如上图所示\\
+\subsection{q03制造、解决并解释一次合并冲突}
+\includegraphics[width=0.8\textwidth]{3-1.png}\\
+首先配置了git用户信息，然后对仓库进行了初始化，创建了config.txt文件，内容为mode=normal，将文件暂存并提交。\\
+\includegraphics[width=0.8\textwidth]{3-2.png}\\
+随后创建feature-a，把内容改为mode=safe并提交；因为我的默认初始为master，因此从初始master创建feature-b，把内容改为mode=fast并提交。\\
+\includegraphics[width=0.8\textwidth]{3-3.png}\\
+回到main，先合并feature-a，再合并feature-b；解决冲突时保留mode=safe，并另加一行note=reviewed。\\
+\includegraphics[width=0.8\textwidth]{3-4.png}\\
+确认工作区干净并运行git log --all --graph --decorate --oneline查看历史版本。
+\subsection{q04修复并构建一页技术说明}
+\includegraphics[width=0.8\textwidth]{4-1.png}\\
+实现任务的Latex代码
+\begin{verbatim}
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{ctex}
+
+\begin{document}
+\title{Tool Report}
+\author{王松如 — 23090031041}
+\maketitle
+
+\section{Result}
+
+由式~\eqref{eq:circle} 可知，圆的面积与半径的平方成正比。
+
+\begin{equation}
+    S = \pi r^2
+    \label{eq:circle}
+\end{equation}
+
+其中 $r$ 为圆的半径，$S$ 为圆的面积。
+
+表~\ref{tab:comparison} 展示了实验结果。
+
+\begin{table}[h]
+    \centering
+    \caption{性能对比}
+    \label{tab:comparison}
+    \begin{tabular}{cc}
+        \toprule
+        参数 A & 参数 B \\
+        \midrule
+        0.5 & 0.8 \\
+        1.2 & 2.3 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\end{document}
+\end{verbatim}
+\includegraphics[width=0.8\textwidth]{4-2.png}\\
+使用latexmk -pdf -halt-on-error生成report.pdf。\\
+实验生成的报告如图所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth, page=1]{report.pdf}
+    \caption{生成的实验报告封面}
+    \label{fig:report}
+\end{figure}
+\section{课后练习（任意十道题）}
+\subsection{shell入门}
+1.本课程要求你使用类 Unix 的 Shell，如 Bash 或 ZSH 。若你在 Linux 或 macOS 上，无需额外设置。若你在 Windows 上，请确认你用的不是 cmd.exe 或 PowerShell；你可以使用 Windows Subsystem for Linux 或 Linux 虚拟机来获得 Unix 风格的命令行工具。要确认当前 Shell 是否合适，可运行 echo \$SHELL；若输出类似 /bin/bash 或 /usr/bin/zsh ，就说明没问题。\\
+\includegraphics[width=0.8\textwidth]{1.png}\\
+
+2.ls 的 -l 选项（flag）作用是什么？运行 ls -l / 并观察输出。每一行最前面的 10 个字符分别代表什么？（提示：man ls）\\
+\includegraphics[width=0.8\textwidth]{2.png}\\
+-l选项是长格式，用来展示文件的权限、链接数、所有者、所属组、文件大小、修改时间等内容的。前十个字符中第一位代表文件类型（-代表普通文件，d代表目录，l代表符号链接，c代表字符设备，b代表块设备），第二至四位分别代表所有者的权限（r读w写x执行，如果是-则代表没有权限），第五至七位代表所属组的权限（含义同二至四），第八至十位代表其他用户权限（含义同二至四）。\\
+
+3.在命令 find ~/Downloads -type f -name "*.zip" -mtime +30 中，*.zip 是一个 「glob」。什么是 glob ？新建一个测试目录并创建一些文件，试试 ls *.txt 、ls file?.txt 、ls \{a,b,c\}.txt 等模式。参见 Bash 手册中的 Pattern Matching 。\\
+\includegraphics[width=0.8\textwidth]{3.png}\\
+glob是用于匹配文件名和路径名的匹配机制，如*代表任意长度任意字符，?代表任意单个字符，[...]代表范围内任意字符，\{...\}代表集合内任意字符。结果如图所示。\\
+
+4.为什么 cd 必须是 Shell 内建命令，而不能是独立程序？（提示：想想子进程能影响和不能影响父进程的哪些状态。）\\
+如果cd是独立程序，那么它只能在子进程中改变当前目录，却无法影响父进程也就是Shell的当前工作目录。\\
+
+5.写一条命令，把文件复制为带当天日期的备份文件名（例如 notes.txt → notes\_2026-01-12.txt）。（提示：\$(date +\%Y-\%m-\%d)）参见 Command Substitution 。\\
+\includegraphics[width=0.8\textwidth]{5.png}\\
+首先找到所有文件，然后提取文件的扩展名，随后按照次数从多到少进行排序，最后输出前五的文件后缀。
+
+\subsection{Version Control and Git}
+6.If you don’t have any past experience with Git, either try reading the first couple chapters of Pro Git or go through a tutorial like Learn Git Branching. As you’re working through it, relate Git commands to the data model.\\
+\includegraphics[width=0.8\textwidth]{6.png}\\
+阅读了Pro Git前三章。\\
+
+7.Clone the repository for the class website.\\
+Explore the version history by visualizing it as a graph.\\
+Who was the last person to modify README.md? (Hint: use git log with an argument).\\
+What was the commit message associated with the last modification to the collections: line of \_config.yml? (Hint: use git blame and git show).\\
+\includegraphics[width=0.8\textwidth]{7.1.png}\\
+\includegraphics[width=0.8\textwidth]{7.2.png}\\
+\includegraphics[width=0.8\textwidth]{7.3.png}\\
+答案如图所示。
+
+8.One common mistake when learning Git is to commit large files that should not be managed by Git or adding sensitive information. Try adding a file to a repository, making some commits and then deleting that file from history (not just the latest commit). You may want to look at this.\\
+\includegraphics[width=0.8\textwidth]{8.png}\\
+通过使用 git filter-repo来进行删除文件。\\
+
+9.Clone some repository from GitHub, and modify one of its existing files. What happens when you do git stash? What do you see when running git log --all --oneline? Run git stash pop to undo what you did with git stash. In what scenario might this be useful?\\
+\includegraphics[width=0.8\textwidth]{9.png}\\
+
+10.Like many command line tools, Git provides a configuration file (or dotfile) called ~/.gitconfig. Create an alias in ~/.gitconfig so that when you run git graph, you get the output of git log --all --graph --decorate --oneline. You can do this by directly editing the ~/.gitconfig file, or you can use the git config command to add the alias. Information about git aliases can be found here.\\
+\includegraphics[width=0.8\textwidth]{10.png}\\
+
+\section{github链接}
+https://github.com/WangSongRu1/Fundamentals-of-System-Development-Tools.git
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
