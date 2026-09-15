@@ -1,0 +1,98 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{ctex}
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{indentfirst}
+\setlength{\parindent}{0pt}
+
+\usepackage{geometry}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\begin{document}
+\title{实验报告三}
+\author{王松如—23090031041}
+\maketitle
+\section{实验步骤及结果}
+\subsection{q09从源码构建并在干净环境安装Wheel}
+实验要求：\\
+\includegraphics[width=0.8\textwidth]{9-0.png}\\
+实验步骤：\\
+\includegraphics[width=0.8\textwidth]{9-1.png}\\
+创建 q09/src/greetlab 目录结构，编写 src/greetlab/\_\_init\_\_.py、cli.py 和 pyproject.toml，安装 build 工具后运行 python -m build 生成 wheel 和源码包。\\
+\includegraphics[width=0.8\textwidth]{9-2.png}\\
+新建干净虚拟环境 q09-clean-venv，只从生成的 wheel 安装 greetlab-23090031041，切换到 q09 目录之外运行 sdt-greet 命令并传入学号，确认输出 Hello, 23090031041!。\\
+
+\subsection{q10让编程智能体进入可验证的修复循环}
+实验要求：\\
+\includegraphics[width=0.8\textwidth]{10-0.png}\\
+实验步骤：\\
+\includegraphics[width=0.8\textwidth]{10-1.png}\\
+复制 q09 为 q10，添加失败测试：当 name 只含空白字符时 main 应以 SystemExit(2) 结束，运行测试确认失败。\\
+\includegraphics[width=0.8\textwidth]{10-2.png}\\
+向编程智能体说明目标、约束和测试命令，智能体修改 src/greetlab/cli.py（argparse 校验空白名，触发 parser.error 抛出 SystemExit(2)）。\\
+\includegraphics[width=0.8\textwidth]{10-3.png}\\
+人工检查 diff，撤销无关修改，并再次运行测试验证通过；在 ai\_log.md 中记录核心提示、智能体改动和人工验证。\\
+
+\subsection{q11把“无法处理”的协作材料改成可执行信息}
+实验要求：\\
+\includegraphics[width=0.8\textwidth]{11-0.png}\\
+实验步骤：\\
+\includegraphics[width=0.8\textwidth]{11-1.png}\\
+在 communication.md 中重写 Issue（包含环境、复现命令、期望结果和实际结果）、提交信息（祈使语气标题）和评审意见（标注 Blocking、Suggestion、Nit），全文控制在 400 字以内。\\
+
+\subsection{q12修复一个可复现的线性回归训练循环}
+实验要求：\\
+\includegraphics[width=0.8\textwidth]{12-0.png}\\
+实验步骤：\\
+\includegraphics[width=0.8\textwidth]{12-1.png}\\
+保存 train.py，补全训练循环：调用 opt.zero\_grad() 清空梯度、loss.backward() 反向传播、opt.step() 更新参数；训练后调用 model.eval() 并在 torch.no\_grad() 中计算最终损失并打印 weight 和 bias。\\
+\includegraphics[width=0.8\textwidth]{12-2.png}\\
+运行 python3 train.py，最终损失为 0.000000（小于 0.001），weight 为 2.999997，bias 为 -1.000000。\\
+
+\section{课后练习（任意十道题）}
+\subsection{1.查看Python和pip版本}
+如何查看当前 Python 解释器与 pip 的版本？\\
+\includegraphics[width=0.8\textwidth]{1.png}\\
+
+\subsection{2.创建并激活虚拟环境}
+如何创建一个全新的虚拟环境并在其中安装包？\\
+\includegraphics[width=0.8\textwidth]{2.png}\\
+
+\subsection{3.查看已安装的包}
+如何只查看当前环境里已经安装了哪些包？\\
+\includegraphics[width=0.8\textwidth]{3.1.png}\\
+\includegraphics[width=0.8\textwidth]{3.2.png}\\
+
+\subsection{4.构建wheel分发包}
+如何把包源码构建成 wheel 和源码分发包？\\
+\includegraphics[width=0.8\textwidth]{4.1.png}\\
+\includegraphics[width=0.8\textwidth]{4.2.png}\\
+
+\subsection{5.安装本地wheel文件}
+如何安装一个本地构建好的 wheel 文件？\\
+\includegraphics[width=0.8\textwidth]{5.png}\\
+
+\subsection{6.运行单个测试文件}
+如何运行单个 pytest 测试文件并显示每个用例的详细结果？\\
+\includegraphics[width=0.8\textwidth]{6.png}\\
+
+\subsection{7.以可编辑模式安装本地包}
+如何把本地包以可编辑模式安装到当前环境？\\
+\includegraphics[width=0.8\textwidth]{7.png}\\
+
+\subsection{8.查看最近一次提交}
+如何查看最近一次提交的作者、时间和提交信息？\\
+\includegraphics[width=0.8\textwidth]{8.png}\\
+
+
+\subsection{9.查看PyTorch版本}
+如何查看已安装的 PyTorch 版本？\\
+\includegraphics[width=0.8\textwidth]{9.png}\\
+
+\subsection{10.检查GPU是否可用}
+如何用一条命令检查当前环境是否支持 GPU 加速？\\
+\includegraphics[width=0.8\textwidth]{10.png}\\
+\section{github链接}
+https://github.com/WangSongRu1/Fundamentals-of-System-Development-Tools.git
+\end{document}
